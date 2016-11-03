@@ -1,15 +1,15 @@
 %global debug_package %{nil}
 
 Name:           pyatspi
-Version:        2.8.0
-Release:        3%{?dist}
+Version:        2.14.0
+Release:        2%{?dist}
 Summary:        Python bindings for at-spi
 
 Group:          Development/Languages
 License:        LGPLv2 and GPLv2
 URL:            http://www.linuxfoundation.org/en/AT-SPI_on_D-Bus
 #VCS: git:git://git.gnome.org/pyatspi
-Source0:        http://download.gnome.org/sources/pyatspi/2.8/%{name}-%{version}.tar.xz
+Source0:        http://download.gnome.org/sources/pyatspi/2.14/%{name}-%{version}.tar.xz
 
 BuildRequires:  python2-devel
 %if !0%{?rhel}
@@ -17,7 +17,7 @@ BuildRequires:  python3-devel
 %endif
 BuildRequires:  pygobject3-devel >= 2.90.1
 
-Requires:       at-spi2-core
+Requires:       at-spi2-core >= 2.14.1
 Requires:       pygobject3
 
 BuildArch:      noarch
@@ -99,8 +99,47 @@ sed -i '1s|^#!/usr/bin/python|#!%{__python3}|' python3-examples/magFocusTracker.
 
 
 %changelog
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.8.0-3
-- Mass rebuild 2013-12-27
+* Mon Sep 22 2014 Kalev Lember <kalevlember@gmail.com> - 2.14.0-1
+- Update to 2.14.0
+
+* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.12.0-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
+
+* Tue May 27 2014 Kalev Lember <kalevlember@gmail.com> - 2.12.0-2
+- Rebuilt for https://fedoraproject.org/wiki/Changes/Python_3.4
+
+* Mon Mar 24 2014 Kalev Lember <kalevlember@gmail.com> - 2.12.0-1
+- Update to 2.12.0
+
+* Tue Mar 18 2014 Richard Hughes <rhughes@redhat.com> - 2.11.92-1
+- Update to 2.11.92
+
+* Wed Feb 19 2014 Richard Hughes <rhughes@redhat.com> - 2.11.90-1
+- Update to 2.11.90
+
+* Tue Dec 17 2013 Richard Hughes <rhughes@redhat.com> - 2.11.3-1
+- Update to 2.11.3
+
+* Tue Nov 19 2013 Richard Hughes <rhughes@redhat.com> - 2.11.2-1
+- Update to 2.11.2
+
+* Wed Sep 25 2013 Kalev Lember <kalevlember@gmail.com> - 2.10.0-1
+- Update to 2.10.0
+
+* Tue Sep 17 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.92-1
+- Update to 2.9.92
+
+* Thu Aug 22 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.90-1
+- Update to 2.9.90
+
+* Sun Aug 04 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.9.3-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
+
+* Thu Jun 20 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.3-1
+- Update to 2.9.3
+
+* Sun Jun 02 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.2-1
+- Update to 2.9.2
 
 * Mon Apr 15 2013 Rui Matos <rmatos@redhat.com> - 2.8.0-2
 - Don't depend on python3 in RHEL
